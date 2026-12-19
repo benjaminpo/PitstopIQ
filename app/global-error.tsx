@@ -40,6 +40,7 @@ export default function GlobalError({
             {/* Full reload (not client navigation): the root layout is broken. */}
             <button
               type="button"
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload is intended: the root layout is broken, so client navigation can't be trusted.
               onClick={() => window.location.assign("/")}
               className="rounded-lg border border-slate-700/80 bg-slate-900/50 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-teal-600/50 hover:text-teal-200"
             >
