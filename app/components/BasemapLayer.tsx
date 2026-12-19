@@ -7,8 +7,15 @@ import {
 } from "@react-leaflet/core";
 import L from "leaflet";
 import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
+import { setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { OPENFREEMAP_DARK_STYLE } from "@/app/lib/mapTiles";
+
+// MapLibre v6 loads its worker from a file next to its own module, which the
+// bundler moves. Point it at the worker emitted as a static asset instead.
+setWorkerUrl(
+  new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href
+);
 
 export interface BasemapLayerProps extends LayerProps {
   attribution: string;

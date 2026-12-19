@@ -1,0 +1,34 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Security fixes land as one PR instead of one per transitive package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Test tooling must move together (vitest, coverage, vite share internals).
+      test-tooling:
+        patterns: ["vitest", "@vitest/*", "vite"]
+      next-react:
+        patterns: ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"]
+      lint:
+        patterns: ["eslint", "eslint-*", "@eslint/*", "typescript-eslint", "@typescript-eslint/*"]
+      map:
+        patterns: ["leaflet", "react-leaflet*", "maplibre-gl", "@maplibre/*", "@types/leaflet"]
+      # Everything else: batch minor/patch bumps; majors still arrive separately.
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
