@@ -49,6 +49,9 @@ jobs:
         env:
           # Build does not need live Fuel Finder credentials
           FUEL_FINDER_BASE_URL: https://www.fuel-finder.service.gov.uk
+          # Build-only placeholder so better-auth doesn't log default-secret
+          # errors; the real secret lives on Vercel and is never used here.
+          BETTER_AUTH_SECRET: ci-build-placeholder-not-a-real-secret-0000
 
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v8.2.1
